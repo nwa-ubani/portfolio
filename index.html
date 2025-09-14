@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faith Nwaubani - Lifecycle Marketing for Kuda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0B0B0F;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 35%, #0B0B0F 100%);
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00D4AA, #00B4D8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: #94A3B8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .kuda-specific {
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #00D4AA;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(145deg, #1E293B, #0F172A);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+            border-color: #00D4AA;
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.15);
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00D4AA;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: #94A3B8;
+            font-size: 1.1rem;
+        }
+
+        .case-study {
+            background: linear-gradient(145deg, #1E293B, #0F172A);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(0, 212, 170, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00D4AA, #00B4D8);
+        }
+
+        .case-study-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00D4AA;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study-content {
+            color: #E2E8F0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .case-study-content strong {
+            color: #00D4AA;
+        }
+
+        .case-study-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        .case-metric {
+            text-align: center;
+        }
+
+        .case-metric-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00D4AA;
+        }
+
+        .case-metric-label {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            margin-top: 0.5rem;
+        }
+
+        .strategy-section {
+            background: rgba(0, 212, 170, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .strategy-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .strategy-step {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid #00D4AA;
+        }
+
+        .strategy-step h4 {
+            color: #00D4AA;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #00D4AA, #00B4D8);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 5rem 0;
+            color: #0B0B0F;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #0B0B0F;
+            color: #00D4AA;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 212, 170, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .nav-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11, 11, 15, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-sticky.visible {
+            transform: translateY(0);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 2rem 0; }
+            .section { padding: 3rem 0; }
+            .case-study { padding: 2rem; }
+            .strategy-section { padding: 2rem; }
+        }
+
+        .highlight-box {
+            background: rgba(0, 212, 170, 0.1);
+            border-left: 4px solid #00D4AA;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 60px; height: 60px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; bottom: 30%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+
+    <nav class="nav-sticky" id="navbar">
+        <div class="nav-content">
+            <div style="font-weight: 700; font-size: 1.2rem; color: #00D4AA;">Faith Nwaubani</div>
+            <a href="mailto:a.faithnwaubani@gmail.com" class="cta-button" style="padding: 0.5rem 1.5rem;">Contact Me</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Faith Nwaubani</h1>
+                <p class="hero-subtitle">Lifecycle Marketing Strategist for Kuda Bank</p>
+                
+                <div class="kuda-specific">
+                    <h3 style="color: #00D4AA; margin-bottom: 1rem;">Ready to Scale Kuda from 7M to 20M+ Users</h3>
+                    <p style="font-size: 1.1rem;">Specializing in behavioral trigger campaigns that turn transaction volume into feature adoption. Nigerian fintech expertise with proven ₦5M+ revenue generation.</p>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div style="width: 2px; height: 30px; background: #00D4AA; margin: 0 auto; opacity: 0.7;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">My Track Record in Fintech Lifecycle Marketing</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-number">₦92M+</div>
+                    <div class="metric-label">Revenue Generated (ALAT)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">50%</div>
+                    <div class="metric-label">Product Adoption Increase</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">73%</div>
+                    <div class="metric-label">Card Engagement Boost</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">79%</div>
+                    <div class="metric-label">Churn Customer Recovery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Behavioural Trigger Campaign for Multicurrency Wallet Adoption</h2>
+
+            <div class="strategy-section">
+                
+                
+                <div class="highlight-box">
+                    <strong>The Problem:</strong> Kuda processed ₦14.3T in Q1 2025, but many users don't know about multicurrency wallets or ₦17B overdraft facilities.
+                </div>
+                <div class="highlight-box">
+                    <strong>The Strategy:</strong> Instead of generic product announcements, we trigger feature introductions based on user behaviour patterns. Someone making 3+ international transfers in 30 days automatically enters the multicurrency wallet onboarding sequence.
+                </div>
+                
+                <div class="strategy-steps">
+                    <div class="strategy-step">
+                        <h4>Day 1: Trigger Point</h4>
+                        <p>User makes 3rd international transfer → Immediate in-app message: "Save ₦850 monthly with multicurrency wallet"</p>
+                    </div>
+                    <div class="strategy-step">
+                        <h4>Day 5: Personal Value</h4>
+                        <p>Email with specific savings calculation based on their transfer history</p>
+                    </div>
+                    <div class="strategy-step">
+                        <h4>Day 15: Social Proof</h4>
+                        <p>Push notification: "You could have saved ₦2,100 last month like 10,000+ other users"</p>
+                    </div>
+                    <div class="strategy-step">
+                        <h4>Day 22: Easy Conversion</h4>
+                        <p>SMS/PNS with one-click activation link if they haven't converted</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <strong>Expected Result:</strong> 40%+ feature adoption increase based on my ALAT behavioral trigger campaigns that drove 50% product adoption.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Proven Case Studies</h2>
+            
+            <div class="case-study">
+                <h3 class="case-study-title">Strategic Card Adoption Revolution</h3>
+                <div class="case-study-content">
+                    <p><strong>The Challenge:</strong> Despite having a robust digital platform, physical card adoption was dismally low. Customers weren't using cards, and repeat usage was moderate.</p>
+                    
+                    <p><strong>My Approach:</strong> Instead of generic card promotions, I researched customers who hadn't used their cards and discovered distinct behavioral segments:</p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li>23,000+ users who'd never requested cards despite high card usage potential</li>
+                        <li>8,400 customers who'd requested cards 30+ days ago but never received them</li>
+                        <li>Users with payment history indicating financial engagement and card readiness</li>
+                    </ul>
+                    
+                    <p><strong>The Solution:</strong> Created targeted campaigns for each segment with 'what's in it for them' messaging like cross-border payments, card control features, and premium benefits. Established direct protocols with the cards team to resolve fulfillment bottlenecks.</p>
+                </div>
+                
+                <div class="case-study-metrics">
+                    <div class="case-metric">
+                        <div class="case-metric-number">73%</div>
+                        <div class="case-metric-label">Card Request Increase</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-number">3,429</div>
+                        <div class="case-metric-label">Lost Requests Resolved</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-number">45%</div>
+                        <div class="case-metric-label">Process Improvement</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-study">
+                <h3 class="case-study-title">Driving Transactions on Dormant Accounts</h3>
+                <div class="case-study-content">
+                    <p><strong>The Problem:</strong> Thousands of customers had funded accounts but were sitting idle. Money was there, intent was unclear, and the business was missing massive transaction volume opportunities worth millions.</p>
+                    
+                    <p><strong>The Strategy:</strong> Instead of generic "please transact" messages, I segmented customers and created a weekly promo where customers with ₦5,000+ who performed transactions were eligible for monetary and non-monetary rewards:</p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li><strong>Segment 1 (₦5,000+):</strong> Low-risk transaction incentive messaging</li>
+                        <li><strong>Segment 2 (<₦5,000):</strong> "You're ₦1,000 away from participating today" messaging</li>
+                        <li>Time-sensitive triggers for 14, 30, and 60-day inactive periods</li>
+                    </ul>
+                    
+                    <p><strong>The Psychology:</strong> Funded accounts indicated intent but required confidence building. I addressed transaction hesitations with clear value propositions tailored to each customer's financial behavior.</p>
+                </div>
+                
+                <div class="case-study-metrics">
+                    <div class="case-metric">
+                        <div class="case-metric-number">67%</div>
+                        <div class="case-metric-label">Dormant Account Activation</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-number">₦2.8M</div>
+                        <div class="case-metric-label">Additional Transaction Volume</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-number">52%</div>
+                        <div class="case-metric-label">Higher-Value Segment Success</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-study">
+                <h3 class="case-study-title">Complete Infrastructure Transformation</h3>
+                <div class="case-study-content">
+                    <p><strong>The Situation:</strong> A rapidly growing SaaS platform was hemorrhaging customers at 32% monthly churn while new acquisition had completely stagnated, creating an unsustainable death spiral.</p>
+                    
+                    <p><strong>My Strategic Intervention:</strong> Completely reimagined their customer lifecycle approach by diving deep into behavioral analytics. Discovered customers churned not because of product issues, but because they never experienced core value within their first 30 days.</p>
+                    
+                    <p><strong>My Execution Framework:</strong></p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li><strong>Predictive Intelligence:</strong> Worked with the data team to build ML models analyzing 47 behavioural signals to predict churn risk 21 days in advance</li>
+                        <li><strong>Intervention Automation:</strong> Created trigger-based campaigns that automatically engaged at-risk users</li>
+                        <li><strong>Progressive Onboarding:</strong> Redesigned user journey with milestone-based achievements</li>
+                        <li><strong>Advocacy Amplification:</strong> Turned satisfied customers into growth engines through referral programs</li>
+                    </ul>
+                </div>
+                
+                <div class="case-study-metrics">
+                    <div class="case-metric">
+                        <div class="case-metric-number">44%</div>
+                        <div class="case-metric-label">Churn Reduction</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-number">13%</div>
+                        <div class="case-metric-label">New Subscriber Growth</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-number">$1.8M</div>
+                        <div class="case-metric-label">Annualized Revenue Impact</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kuda Investment Case Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">The Kuda Investment Case</h2>
+            <div class="highlight-box" style="font-size: 1.15rem;">
+                <strong>Why Kuda Needs This Now:</strong> The Nigerian fintech space is rapidly maturing. The winners will be those who master customer lifecycle optimization, not just customer acquisition.
+            </div>
+            
+            <div class="metrics-grid" style="margin: 3rem 0;">
+                <div class="metric-card">
+                    <div class="metric-number">₦60M</div>
+                    <div class="metric-label">Faith's Annual Investment</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">₦3.2B</div>
+                    <div class="metric-label">Projected Kuda ARR Impact</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #00D4AA 60%, #00B4D8 100%); color: #0B0B0F;">
+                    <div class="metric-number" style="font-size: 2.8rem; color: #0B0B0F; font-weight: 900;">5,300%</div>
+                    <div class="metric-label" style="color: #0B0B0F; font-size: 1.1rem;">Return on Investment</div>
+                </div>
+            </div>
+            
+            <div class="strategy-section">
+                <p style="font-size: 1.15rem; margin-top: 0; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    I understand the unique challenges of Nigerian digital banking, from building trust with first-time digital users to optimizing complex financial product adoption journeys.
+                </p>
+            </div>
+            
+            <div class="case-study" style="margin-top: 2.5rem;">
+                <h3 class="case-study-title">Why Kuda Should Invest Now</h3>
+                <ul class="case-study-content" style="color: #E2E8F0;">
+                    <li><strong>Market Timing:</strong> Nigerian fintech is shifting from acquisition-focused to retention-focused. Early movers in lifecycle optimization will dominate.</li>
+                    <li><strong>Customer Base Ready:</strong> Kuda's existing user base represents massive untapped potential—millions of customers ready for deeper engagement.</li>
+                    <li><strong>Competitive Advantage:</strong> While competitors focus on new features, I will help Kuda maximize value from existing customers.</li>
+                    <li><strong>Scalable Impact:</strong> Every improvement I make benefits Kuda's entire customer base, creating compound returns.</li>
+                    <li><strong>Immediate Results:</strong> Unlike product development, lifecycle optimization delivers measurable results within 30-60 days.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Scale Kuda's Users?</h2>
+            <p class="cta-subtitle">Let's discuss how behavioural lifecycle marketing can grow your transaction volume, user engagement, and feature adoption.</p>
+            
+            <a href="mailto:a.faithnwaubani@gmail.com" class="cta-button">
+                Schedule a Conversation
+            </a>
+            <a href="https://linkedin.com/in/faith-nwaubani" class="cta-button">View LinkedIn Profile</a>
+        </div>
+    </section>
+
+    <script>
+        // Show navbar on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll animation for metric cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.metric-card, .case-study').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add click effects to metric cards
+        document.querySelectorAll('.metric-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'translateY(-12px) scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-8px) scale(1.01)';
+                }, 200);
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+</html>
